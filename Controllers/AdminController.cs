@@ -200,6 +200,10 @@ namespace ItKariera.Controllers
                     barber.ProfilePicture = "data:image/jpeg;base64," + Convert.ToBase64String(fileBytes);
                 }
             }
+
+            // The photo is optional; the column is NOT NULL, so store an empty string when none was uploaded.
+            barber.ProfilePicture ??= string.Empty;
+
             _context.Barbers.Add(barber);
             await _context.SaveChangesAsync();
 

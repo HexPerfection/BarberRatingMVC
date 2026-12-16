@@ -1,95 +1,116 @@
-﻿@using ItKariera.Models
+@using ItKariera.Models
 @model ContentViewModel
+@{
+    ViewData["Title"] = "Admin";
+}
 
-<a asp-action="AddUser" class="btn btn-primary" style="margin-right: 10px; margin-bottom:10px">Add User</a>
-<a asp-action="AddBarber" class="btn btn-primary" style="margin-right: 10px; margin-bottom:10px">Add Barber</a>
+<div class="page-header d-flex flex-wrap justify-content-between align-items-end gap-3">
+    <div>
+        <div class="eyebrow">Moderation</div>
+        <h1>Admin dashboard</h1>
+        <p>Manage users, barber shops and reviews.</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a asp-action="AddUser" class="btn btn-outline-secondary">+ Add user</a>
+        <a asp-action="AddBarber" class="btn btn-primary">+ Add barber</a>
+    </div>
+</div>
 
-<h1>Users - @Model.Users.Count</h1>
-<table class="table">
-    <thead>
-        <tr>
-            <th>Username</th>
-            <th>First Name</th>
-            <th>Last Name</th>
-            <th>Actions</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var user in Model.Users)
-        {
-            <tr>
-                <td>@user.UserName</td>
-                <td>@user.FirstName</td>
-                <td>@user.LastName</td>
-                <td>
-                    <a asp-action="EditUser" asp-route-id="@user.Id">Edit</a>
-                    <form asp-action="DeleteUser" asp-route-id="@user.Id" method="post"
-                          onsubmit="return confirm('Are you sure you want to delete this user?');">
-                        <button type="submit" class="btn btn-link text-danger">Delete</button>
-                        @Html.AntiForgeryToken()
-                    </form>
-                </td>
-            </tr>
-        }
-    </tbody>
-</table>
-<h1>Barbers - @Model.Barbers.Count</h1>
-<table class="table">
-    <thead>
-        <tr>
-            <th>Profile Picture</th>
-            <th>Name</th>
-            <th>Description</th>
-            <th>Actions</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var barber in Model.Barbers)
-        {
-            <tr>
-                <td><img src="@barber.ProfilePicture" /></td>
-                <td>@barber.Name</td>
-                <td>@barber.Description</td>
-                <td>
-                    <a asp-action="EditBarber" asp-route-id="@barber.Id">Edit</a>
-                    <form asp-action="DeleteBarber" asp-route-id="@barber.Id" method="post"
-                          onsubmit="return confirm('Are you sure you want to delete this barber?');">
-                        <button type="submit" class="btn btn-link text-danger">Delete</button>
-                        @Html.AntiForgeryToken()
-                    </form>
-                </td>
-            </tr>
-        }
-    </tbody>
-</table>
-<h1>Reviews - @Model.Reviews.Count</h1>
-<table class="table">
-    <thead>
-        <tr>
-            <th>Username</th>
-            <th>Barber</th>
-            <th>Review</th>
-            <th>Date</th>
-            <th>Actions</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var review in Model.Reviews)
-        {
-            <tr>
-                <td>@review.User.UserName</td>
-                <td>@review.Barber.Name</td>
-                <td>@review.Content</td>
-                <td>@review.CreatedAt</td>
-                <td>
-                    <a asp-action="EditReview" asp-route-id="@review.Id">Edit</a>
-                    <form asp-action="DeleteReview" asp-route-id="@review.Id" method="post"
-                          onsubmit="return confirm('Are you sure you want to delete this review?');">
-                        <button type="submit" class="btn btn-link text-danger">Delete</button>
-                        @Html.AntiForgeryToken()
-                    </form>
-                </td>
-            </tr>
-        }
-    </tbody>
-</table>
+<div class="row g-3">
+    <div class="col-sm-4"><div class="surface stat"><div class="label">Users</div><div class="value">@Model.Users.Count</div></div></div>
+    <div class="col-sm-4"><div class="surface stat"><div class="label">Barbers</div><div class="value">@Model.Barbers.Count</div></div></div>
+    <div class="col-sm-4"><div class="surface stat"><div class="label">Reviews</div><div class="value">@Model.Reviews.Count</div></div></div>
+</div>
+
+<section class="admin-section">
+    <div class="section-head"><h2>Barbers<span class="count">@Model.Barbers.Count</span></h2></div>
+    <div class="surface table-surface table-responsive">
+        <table class="table">
+            <thead><tr><th>Barber</th><th>Description</th><th class="text-end">Actions</th></tr></thead>
+            <tbody>
+                @foreach (var barber in Model.Barbers)
+                {
+                    <tr>
+                        <td>
+                            <div class="who">
+                                <span class="avatar-sm"><partial name="_BarberAvatar" model="barber" /></span>
+                                <strong>@barber.Name</strong>
+                            </div>
+                        </td>
+                        <td><span class="clamp text-secondary">@barber.Description</span></td>
+                        <td>
+                            <div class="row-actions">
+                                <a asp-action="EditBarber" asp-route-id="@barber.Id" class="btn btn-outline-secondary btn-sm">Edit</a>
+                                <form asp-action="DeleteBarber" asp-route-id="@barber.Id" method="post" onsubmit="return confirm('Delete this barber?');">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-outline-danger btn-sm">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="admin-section">
+    <div class="section-head"><h2>Reviews<span class="count">@Model.Reviews.Count</span></h2></div>
+    <div class="surface table-surface table-responsive">
+        <table class="table">
+            <thead><tr><th>Author</th><th>Barber</th><th>Review</th><th>Date</th><th class="text-end">Actions</th></tr></thead>
+            <tbody>
+                @foreach (var review in Model.Reviews.OrderByDescending(r => r.CreatedAt))
+                {
+                    <tr>
+                        <td>@review.User?.UserName</td>
+                        <td class="text-nowrap">@review.Barber?.Name</td>
+                        <td><span class="clamp">@review.Content</span></td>
+                        <td class="text-nowrap text-secondary">@review.CreatedAt.ToString("d MMM yyyy")</td>
+                        <td>
+                            <div class="row-actions">
+                                <a asp-action="EditReview" asp-route-id="@review.Id" class="btn btn-outline-secondary btn-sm">Edit</a>
+                                <form asp-action="DeleteReview" asp-route-id="@review.Id" method="post" onsubmit="return confirm('Delete this review?');">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-outline-danger btn-sm">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="admin-section">
+    <div class="section-head"><h2>Users<span class="count">@Model.Users.Count</span></h2></div>
+    <div class="surface table-surface table-responsive">
+        <table class="table">
+            <thead><tr><th>User</th><th>Username</th><th class="text-end">Actions</th></tr></thead>
+            <tbody>
+                @foreach (var user in Model.Users)
+                {
+                    <tr>
+                        <td>
+                            <div class="who">
+                                <img class="avatar-sm avatar-round" src="@user.ProfilePicture" alt="" />
+                                <strong>@user.FirstName @user.LastName</strong>
+                            </div>
+                        </td>
+                        <td class="text-secondary">@user.UserName</td>
+                        <td>
+                            <div class="row-actions">
+                                <a asp-action="EditUser" asp-route-id="@user.Id" class="btn btn-outline-secondary btn-sm">Edit</a>
+                                <form asp-action="DeleteUser" asp-route-id="@user.Id" method="post" onsubmit="return confirm('Delete this user?');">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-outline-danger btn-sm">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

@@ -1,0 +1,16 @@
+@model Barber
+@{
+    var initials = string.Concat((Model.Name ?? "?")
+        .Split(' ', StringSplitOptions.RemoveEmptyEntries)
+        .Where(w => char.IsLetter(w[0]))
+        .Take(2)
+        .Select(w => char.ToUpperInvariant(w[0])));
+}
+@if (!string.IsNullOrEmpty(Model.ProfilePicture))
+{
+    <img src="@Model.ProfilePicture" alt="@Model.Name" />
+}
+else
+{
+    <div class="initials">@(string.IsNullOrEmpty(initials) ? "?" : initials)</div>
+}

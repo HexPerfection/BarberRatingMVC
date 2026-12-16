@@ -23,6 +23,18 @@ git clone https://github.com/HexPerfection/BarberRatingMVC
 
 <p>2. Open the ItKariera.sln</p>
 
+<h2>▶️ Running locally (command line)</h2>
+
+You need the .NET 8 SDK and a MySQL (or MariaDB) server. The connection string in `appsettings.json` expects user `root` with password `password1234` on `localhost`.
+
+```
+dotnet tool install --global dotnet-ef --version 8.0.6
+dotnet ef database update
+dotnet run --launch-profile http
+```
+
+Then open http://localhost:5024 and log in with the seeded admin account: username `admin`, password `secret`.
+
   
   
 <h2>💻 Built with</h2>

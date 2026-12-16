@@ -1,26 +1,32 @@
-﻿@model ItKariera.Models.Barber
+@model ItKariera.Models.Barber
 
 @{
-    ViewData["Title"] = "Add Barber";
+    ViewData["Title"] = "Add barber";
 }
 
-<h2>Add Barber</h2>
-
-<form asp-action="AddBarber" method="post" enctype="multipart/form-data">
-    <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
-    <div class="form-group">
-        <label asp-for="Name"></label>
-        <input asp-for="Name" class="form-control" />
-        <span asp-validation-for="Name" class="text-danger"></span>
-    </div>
-    <div class="form-group">
-        <label asp-for="Description"></label>
-        <input asp-for="Description" class="form-control" />
-        <span asp-validation-for="Description" class="text-danger"></span>
-    </div>
-    <div class="form-group">
-        <label asp-for="ProfilePicture"></label>
-        <input type="file" asp-for="ProfilePicture" name="profilePicture" class="form-control" accept="image/*" />
-    </div>
-    <button type="submit" class="btn btn-primary">Add Barber</button>
-</form>
+<div class="surface form-card wide">
+    <div class="eyebrow">Admin</div>
+    <h1>Add a barber</h1>
+    <p class="lead-muted">Create a new shop listing. The photo is optional.</p>
+    <form asp-action="AddBarber" method="post" enctype="multipart/form-data">
+        <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label"></label>
+            <input asp-for="Name" class="form-control" placeholder="e.g. Sharp &amp; Co." />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label"></label>
+            <textarea asp-for="Description" class="form-control" maxlength="225" placeholder="What makes this shop special?"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+        <div class="mb-4">
+            <label class="form-label" for="profilePicture">Photo</label>
+            <input type="file" id="profilePicture" name="profilePicture" class="form-control" accept="image/*" />
+        </div>
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Add barber</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+    </form>
+</div>

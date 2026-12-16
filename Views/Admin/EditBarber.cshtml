@@ -1,34 +1,38 @@
-﻿@model Barber
+@model Barber
 
 @{
-    ViewData["Title"] = "Edit Barber";
+    ViewData["Title"] = "Edit barber";
 }
 
-<h2>Edit Barber</h2>
-
-<form asp-action="EditBarber" method="post" enctype="multipart/form-data">
-    <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
-    <input type="hidden" asp-for="Id" />
-    <div class="form-group">
-        <label asp-for="Name"></label>
-        <input asp-for="Name" class="form-control" />
-        <span asp-validation-for="Name" class="text-danger"></span>
-    </div>
-    <div class="form-group">
-        <label asp-for="Description"></label>
-        <input asp-for="Description" class="form-control" />
-        <span asp-validation-for="Description" class="text-danger"></span>
-    </div>
-    <div class="form-group">
-        <label>Current Profile Picture</label><br />
-        @if (!string.IsNullOrEmpty(Model.ProfilePicture))
-        {
-            <img src="@Model.ProfilePicture" alt="Profile Picture" style="max-width: 200px; max-height: 200px;" />
-            <br />
-        }
-        <br />
-        <label asp-for="ProfilePicture">Upload New Profile Picture</label>
-        <input type="file" asp-for="ProfilePicture" name="profilePicture" class="form-control" accept="image/*" />
-    </div>
-    <button type="submit" class="btn btn-primary">Update Barber</button>
-</form>
+<div class="surface form-card wide">
+    <div class="eyebrow">Admin</div>
+    <h1>Edit barber</h1>
+    <p class="lead-muted">Update the listing for @Model.Name.</p>
+    <form asp-action="EditBarber" method="post" enctype="multipart/form-data">
+        <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+        <input type="hidden" asp-for="Id" />
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label"></label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label"></label>
+            <textarea asp-for="Description" class="form-control" maxlength="225"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+        <div class="mb-4">
+            <label class="form-label" for="profilePicture">Photo</label>
+            @if (!string.IsNullOrEmpty(Model.ProfilePicture))
+            {
+                <div class="mb-2"><img src="@Model.ProfilePicture" alt="Current photo" class="current-photo" /></div>
+            }
+            <input type="file" id="profilePicture" name="profilePicture" class="form-control" accept="image/*" />
+            <div class="form-text">Leave empty to keep the current photo.</div>
+        </div>
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Save changes</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
