@@ -1,37 +1,63 @@
-﻿@model IList<Barber>
+@model IList<Barber>
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<ApplicationUser> SignInManager
 
 @{
-    ViewData["Title"] = "Barber List";
+    ViewData["Title"] = "Barbers";
+    var counts = ViewData["ReviewCounts"] as IDictionary<int, int> ?? new Dictionary<int, int>();
+    var filter = ViewData["CurrentFilter"] as string;
 }
 
-<h2>Barber List</h2>
-
-<form asp-controller="Barbers" asp-action="Index" method="get">
-    <div class="form-group">
-        <label>Search by Name:</label>
-        <input type="text" class="form-control" name="searchString" value="@ViewData["CurrentFilter"]" />
-        <button type="submit" class="btn btn-primary">Search</button>
+<div class="page-header d-flex flex-wrap justify-content-between align-items-end gap-3">
+    <div>
+        <div class="eyebrow">Directory</div>
+        <h1>Barbers</h1>
+        <p>@Model.Count @(Model.Count == 1 ? "shop" : "shops")@(string.IsNullOrEmpty(filter) ? "" : $" matching “{filter}”")</p>
     </div>
-</form>
+    <form asp-controller="Barbers" asp-action="Index" method="get" class="search-bar flex-grow-1" role="search">
+        <input type="search" class="form-control" name="searchString" value="@filter" placeholder="Search barbers by name…" aria-label="Search barbers by name" />
+        <button type="submit" class="btn btn-dark">Search</button>
+        @if (!string.IsNullOrEmpty(filter))
+        {
+            <a href="/Barbers" class="btn btn-outline-secondary">Clear</a>
+        }
+    </form>
+</div>
 
-<table class="table">
-    <thead>
-        <tr>
-            <th>Name</th>
-            <th>Description</th>
-            <th>Actions</th>
-        </tr>
-    </thead>
-    <tbody>
+@if (!Model.Any())
+{
+    <div class="surface empty-state">
+        <div class="icon">💈</div>
+        <h3>No barbers found</h3>
+        <p>@(string.IsNullOrEmpty(filter) ? "No barber shops have been added yet." : "Try a different name.")</p>
+    </div>
+}
+else
+{
+    <div class="row g-4">
         @foreach (var barber in Model)
         {
-            <tr>
-                <td>@barber.Name</td>
-                <td>@barber.Description</td>
-                <td>
-                    <a asp-controller="Reviews" asp-action="Create" asp-route-id="@barber.Id">Leave Review</a>
-                </td>
-            </tr>
+            counts.TryGetValue(barber.Id, out var n);
+            <div class="col-sm-6 col-lg-4">
+                <article class="surface barber-card">
+                    <div class="cover"><partial name="_BarberAvatar" model="barber" /></div>
+                    <div class="body">
+                        <h3>@barber.Name</h3>
+                        <p>@barber.Description</p>
+                        <div class="meta">
+                            <span class="pill">💬 @n @(n == 1 ? "review" : "reviews")</span>
+                            @if (SignInManager.IsSignedIn(User))
+                            {
+                                <a class="btn btn-primary btn-sm" asp-controller="Reviews" asp-action="Create" asp-route-id="@barber.Id">Leave a review</a>
+                            }
+                            else
+                            {
+                                <a class="btn btn-outline-secondary btn-sm" asp-area="Identity" asp-page="/Account/Login">Log in to review</a>
+                            }
+                        </div>
+                    </div>
+                </article>
+            </div>
         }
-    </tbody>
-</table>
+    </div>
+}

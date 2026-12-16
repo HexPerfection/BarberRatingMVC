@@ -1,4 +1,4 @@
-﻿@page
+@page
 @using Microsoft.AspNetCore.Identity;
 @using ItKariera.Models
 @inject UserManager<ApplicationUser> UserManager
@@ -10,33 +10,47 @@
     var user = await UserManager.GetUserAsync(User);
 }
 
-<h3>@ViewData["Title"]</h3>
-<div class="row">
-    <div class="col-md-6">
-        <form id="profile-form" method="post" enctype="multipart/form-data">
-            <img src="@user.ProfilePicture"/>
-            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
-            <div class="form-floating mb-3">
-                <input asp-for="Username" class="form-control" placeholder="Please choose your username." disabled />
-                <label asp-for="Username" class="form-label"></label>
-            </div>
-            <div class="form-floating mb-3">
-                <input asp-for="Input.FirstName" class="form-control" placeholder="Please enter your first name."/>
-                <label asp-for="Input.FirstName" class="form-label"></label>
-                <span asp-validation-for="Input.FirstName" class="text-danger"></span>
-            </div>
-            <div class="form-floating mb-3">
-                <input asp-for="Input.LastName" class="form-control" placeholder="Please enter your last name." />
-                <label asp-for="Input.LastName" class="form-label"></label>
-                <span asp-validation-for="Input.LastName" class="text-danger"></span>
-            </div>
-            <div class="form-group mb-3">
-                <label for="profile-picture">Choose Profile Picture:</label>
-                <input type="file" id="profile-picture" asp-for="Input.ProfilePicture" class="form-control" accept="image/*" />
-            </div>
-            <button id="update-profile-button" type="submit" class="w-100 btn btn-lg btn-primary">Save</button>
-        </form>
+<div class="surface form-card wide">
+<div class="eyebrow">Account</div>
+<h1 class="mb-4">Your profile</h1>
+
+@if (!string.IsNullOrEmpty(Model.StatusMessage))
+{
+    <div class="alert alert-success" role="alert">@Model.StatusMessage</div>
+}
+
+<div class="d-flex align-items-center gap-3 mb-4">
+    <img src="@user.ProfilePicture" alt="Profile photo" class="profile-photo" />
+    <div>
+        <h2 class="h4 mb-0">@user.FirstName @user.LastName</h2>
+        <div class="text-secondary">@@@user.UserName</div>
     </div>
+</div>
+
+<form id="profile-form" method="post" enctype="multipart/form-data">
+    <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+    <div class="mb-3">
+        <label asp-for="Username" class="form-label">Username</label>
+        <input asp-for="Username" class="form-control" disabled />
+    </div>
+    <div class="row g-3 mb-3">
+        <div class="col">
+            <label asp-for="Input.FirstName" class="form-label">First name</label>
+            <input asp-for="Input.FirstName" class="form-control" />
+            <span asp-validation-for="Input.FirstName" class="text-danger"></span>
+        </div>
+        <div class="col">
+            <label asp-for="Input.LastName" class="form-label">Last name</label>
+            <input asp-for="Input.LastName" class="form-control" />
+            <span asp-validation-for="Input.LastName" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="mb-4">
+        <label for="profile-picture" class="form-label">Profile photo</label>
+        <input type="file" id="profile-picture" asp-for="Input.ProfilePicture" class="form-control" accept="image/*" />
+    </div>
+    <button id="update-profile-button" type="submit" class="btn btn-primary">Save profile</button>
+</form>
 </div>
 
 @section Scripts {

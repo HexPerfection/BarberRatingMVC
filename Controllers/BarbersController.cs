@@ -24,7 +24,13 @@ namespace ItKariera.Controllers
                 barbers = barbers.Where(b => b.Name.Contains(searchString));
             }
 
-            return View(await barbers.ToListAsync());
+            ViewData["CurrentFilter"] = searchString;
+            ViewData["ReviewCounts"] = await _context.Reviews
+                .GroupBy(r => r.BarberId)
+                .Select(g => new { g.Key, Count = g.Count() })
+                .ToDictionaryAsync(x => x.Key, x => x.Count);
+
+            return View(await barbers.OrderBy(b => b.Name).ToListAsync());
         }
     }
 }
